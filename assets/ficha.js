@@ -3,7 +3,7 @@
    Pages em 19/08/2026: os botões não abriam nada e o formulário postava num
    admin-ajax.php que não existe. Fonte: ~/albertodellisola-novo/remendo-ficha. */
 (function () {
-  var ENDPOINT = 'https://hpmwhcehqchgswwrowrq.supabase.co/functions/v1/site-ficha';
+  var ENDPOINT = 'https://fascbbhmqsncbnhqyfbi.supabase.co/functions/v1/site-ficha';
   var TICTO = 'https://payment.ticto.app/O84BCC7DE';
   var PRECO = 'R$ 1.997';
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
