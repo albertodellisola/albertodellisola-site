@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do curso Hipnose Acordada · Alberto Dell'Isola</title>
+<meta name="description" content="Receba por e-mail o manual em PDF do curso Hipnose Acordada: a conversa, o passo a passo, as frases e os exercícios.">
+<link rel="canonical" href="https://albertodellisola.com/manual/">
+<meta property="og:title" content="Manual do curso Hipnose Acordada">
+<meta property="og:description" content="A conversa, o passo a passo, as frases e os exercícios, em PDF, no seu e-mail.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://albertodellisola.com/manual/">
+<style>
+@font-face{font-family:Anton;src:url(/assets/manual/anton.ttf);font-display:swap}
+@font-face{font-family:Mont;src:url(/assets/manual/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 17px/1.55 Mont,Helvetica,Arial,sans-serif;color:#1C1A17;background:#123640 url(/assets/manual/lousa.webp) center/cover fixed;min-height:100vh}
+main{max-width:1080px;margin:0 auto;padding:36px 20px 48px;display:grid;gap:34px}
+h1{font:400 clamp(50px,14vw,94px)/1.06 Anton,Impact,sans-serif;text-transform:uppercase;color:#F6F0E3}
+.fita{display:inline-block;background:#E0B035;font:400 18px/1.3 "American Typewriter","Courier New",monospace;padding:7px 16px;transform:rotate(-1.4deg)}
+.topo .fita{margin-top:16px}
+.lead{color:#F6F0E3;margin-top:22px;max-width:34em}
+.foto{background:#2F7F8C;padding:9px;border-radius:8px;transform:rotate(-1.4deg);width:min(230px,58vw);margin-top:26px}
+.foto img{display:block;width:100%;height:auto;background:#EFE6D2;padding:10px}
+.cartao{background:#EFE6D2;border:9px solid #B4452F;border-radius:8px;padding:26px 22px 24px}
+h2{font:800 23px/1.25 Mont,Helvetica,Arial,sans-serif;color:#123640}
+.cartao p{margin-top:8px}
+label.campo{display:block;margin-top:20px;font-weight:700}
+input[type=email]{display:block;width:100%;margin-top:7px;padding:14px;font:500 17px Mont,Helvetica,Arial,sans-serif;color:#1C1A17;background:#fffaf0;border:2px solid #123640;border-radius:5px}
+input[aria-invalid=true]{border-color:#B4452F}
+.caixa{display:flex;gap:11px;margin-top:15px;font-size:15px;line-height:1.45;cursor:pointer}
+.caixa input{flex:0 0 21px;height:21px;margin-top:1px;accent-color:#2F7F8C}
+a{color:#17525d}
+button{margin-top:22px;width:100%;padding:16px;border:0;border-radius:5px;background:#B4452F;color:#fff;font:800 18px Mont,Helvetica,Arial,sans-serif;cursor:pointer}
+button:hover{background:#963721}button:disabled{opacity:.65;cursor:wait}
+:focus-visible{outline:3px solid #E0B035;outline-offset:3px}
+.erro{color:#8f2f1c;font-weight:700}
+.mel{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+@media(max-width:859px){.foto{display:none}main{padding-top:26px;gap:24px}.lead{margin-top:16px}}
+@media(min-width:860px){main{grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;min-height:100vh}.cartao{padding:34px 32px}}
+</style>
+</head>
+<body>
+<main>
+<section class="topo">
+<h1>Hipnose<br>Acordada</h1>
+<span class="fita">manual do curso</span>
+<p class="lead">A conversa, o passo a passo, as frases que eu falo e os exercícios para você treinar, em PDF.</p>
+<div class="foto"><img src="/assets/manual/maos.webp" alt="Gravura de duas mãos juntas com os dedos indicadores esticados" width="548" height="760"></div>
+</section>
+<section class="cartao">
+<form novalidate>
+<h2>Para onde eu mando o manual?</h2>
+<p>Escreva o seu e-mail e o link do PDF chega na sua caixa de entrada.</p>
+<label class="campo">Seu e-mail
+<input type="email" name="email" inputmode="email" autocomplete="email" maxlength="160" required aria-describedby="erro"></label>
+<div class="mel" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></div>
+<label class="caixa"><input type="checkbox" name="consentimento"><span>Autorizo o Instituto Dell Isola a usar o meu e-mail para enviar o manual, como descrito na <a href="/politica-de-privacidade/" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+<label class="caixa"><input type="checkbox" name="novidades"><span>Também quero receber novidades do Alberto Dell'Isola por e-mail (opcional).</span></label>
+<p class="erro" id="erro" role="alert" hidden></p>
+<button type="submit">Receber o manual</button>
+</form>
+<div class="ok" tabindex="-1" hidden>
+<h2>Pronto, o manual está a caminho.</h2>
+<p>Mandei o link para <strong class="para"></strong>. Costuma chegar em um ou dois minutos.</p>
+<p>Não apareceu? Olhe a caixa de spam: o remetente é contato@horaboapodcast.com.br.</p>
+</div>
+</section>
+</main>
+<script>
+(function () {
+  var URL_ = 'https://fascbbhmqsncbnhqyfbi.supabase.co/functions/v1/site-manual';
+  var f = document.querySelector('form'), erro = document.getElementById('erro'), b = f.querySelector('button'), ok = document.querySelector('.ok');
+  var MSG = { email: 'Confira o e-mail: ele parece incompleto.', consentimento: 'Marque a autorização para eu poder enviar.', muitas: 'Muitos pedidos seguidos. Tente de novo daqui a uma hora.' };
+  function falha(m, campo) { erro.textContent = m; erro.hidden = false; f.email.setAttribute('aria-invalid', campo === f.email); if (campo) campo.focus(); }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); erro.hidden = true; f.email.removeAttribute('aria-invalid');
+    var email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return falha(MSG.email, f.email);
+    if (!f.consentimento.checked) return falha(MSG.consentimento, f.consentimento);
+    b.disabled = true; b.textContent = 'Enviando…';
+    fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      email: email, consentimento: true, novidades: f.novidades.checked, site: f.site.value,
+      origem: (new URLSearchParams(location.search).get('de') || 'direto') }) })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (r) {
+        if (r.s !== 200) throw r.j.erro;
+        ok.querySelector('.para').textContent = email; f.hidden = true; ok.hidden = false; ok.focus();
+      })
+      .catch(function (x) { falha(MSG[x] || 'Não consegui enviar agora. Tente de novo em alguns minutos.', x === 'email' ? f.email : null); })
+      .then(function () { b.disabled = false; b.textContent = 'Receber o manual'; });
+  });
+})();
+</script>
+</body>
+</html>
